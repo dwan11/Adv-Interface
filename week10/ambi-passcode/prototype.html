@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ambi passcode · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&amp;family=Source+Sans+3:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="ambi-lock.css">
+<style>
+  html,body{margin:0;height:100%;background:#111;font-family:'Inclusive Sans','Source Sans 3',sans-serif;overflow:hidden}
+  /* what the lock sits on: the opened ambi project (05) on amandawan.com */
+  .case{position:fixed;inset:0;background:#F5F5F3}
+  .case .ph{position:absolute;inset:0;background:url(assets/ambi.jpg) center/cover no-repeat;filter:grayscale(1)}
+  .case .t{position:absolute;left:40px;bottom:36px;font:400 clamp(40px,8vw,96px)/1 'Inclusive Sans',sans-serif;color:#fff;letter-spacing:-.02em}
+  .case .n{position:absolute;left:40px;top:34px;font:400 13px/1 'Source Sans 3',sans-serif;color:#fff;opacity:.85}
+  .replay{position:fixed;right:24px;bottom:24px;z-index:80;height:36px;padding:0 16px;border-radius:18px;border:1.2px dotted #111;background:#F4F4F2;color:#111;font:400 13px/1 'Inclusive Sans',sans-serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s ease .6s,background-color .2s,transform .12s}
+  .replay.on{opacity:1;pointer-events:auto}
+  .replay:hover{background:#E9E9E5}.replay:active{transform:scale(.94);background:#DEDED9}
+</style>
+</head>
+<body>
+<div class="case" aria-hidden="true"><div class="ph"></div><span class="n">05 · Case study</span><span class="t">ambi</span></div>
+<button class="replay" id="replay" type="button">↺ Lock again</button>
+<script src="ambi-lock.js"></script>
+<script>
+  // Opening project 05 on the portfolio calls this; the lock re-locks on every visit.
+  AmbiLock.sync('ambi');
+  var rp = document.getElementById('replay');
+  new MutationObserver(function () { rp.classList.toggle('on', !document.documentElement.classList.contains('ambi-locked')); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  rp.onclick = function () { location.reload(); };
+</script>
+</body>
+</html>

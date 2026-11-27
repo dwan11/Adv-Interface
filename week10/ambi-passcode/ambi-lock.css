@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400&display=swap');
+/* ambi lock — a private case study on amandawan.com
+   Uses the site's own pieces: open-project photo + grain, white Source Sans, dotted motif rule,
+   dotted pill tags, rail circles, shape markers. Code input motion follows bencho one-time-code. */
+.al{position:fixed;inset:0;z-index:60;font-family:'Source Sans 3','Inclusive Sans',sans-serif;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.al.on{opacity:1;pointer-events:auto;transition-delay:.55s}
+.al.leaving{opacity:0;transition:opacity .8s ease;transition-delay:0s}
+.al.leaving .al-col{transform:translate(-50%,-54%) scale(1.03);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.al-bg{position:absolute;inset:0;backdrop-filter:blur(22px) grayscale(1) brightness(.62);-webkit-backdrop-filter:blur(22px) grayscale(1) brightness(.62);background:rgba(12,12,12,.18)}
+.al-grain{position:absolute;inset:0;background:url(assets/grain.png);opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+:where(.al) button{all:unset;cursor:pointer;box-sizing:border-box}
+.al button:focus-visible,.al input:focus-visible{outline:1px dotted #fff;outline-offset:4px}
+.al-back{position:absolute;left:40px;top:34px;font-size:13px;opacity:.85}
+.al-back:hover{opacity:1}
+.al-name{position:absolute;right:40px;top:26px;margin:0;font:400 clamp(56px,6vw,96px)/.92 'Source Sans 3','Inclusive Sans',sans-serif;letter-spacing:-.03em;text-align:right}
+.al-col{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);display:flex;flex-direction:column;align-items:center;width:360px}
+.al-sph{position:relative;width:320px;height:320px}
+.al-sph canvas{position:absolute;inset:0;width:320px;height:320px;cursor:grab;touch-action:none}
+.al-sph.still canvas{cursor:default}
+.al-arc{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.al-arc path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1;transition:stroke .2s}
+.al-arc path.band{stroke:rgba(18,18,18,.46)!important;stroke-width:26;stroke-linecap:round}
+.al-gl{position:absolute;inset:0;pointer-events:none}.al-gl span{position:absolute;line-height:1;white-space:pre}
+.al-q{position:absolute;height:30px;padding:0;border:0;opacity:0;font-size:16px;cursor:text}
+.al-blink{animation:alb .55s steps(2,jump-none) infinite alternate}@keyframes alb{to{opacity:.15}}
+.al-cap{position:absolute;left:50%;top:328px;transform:translateX(-50%);margin:0;font-size:13px;white-space:nowrap;color:rgba(255,255,255,.78);transition:opacity .2s}
+.al-res{position:absolute;right:calc(100% + 48px);top:34px;width:210px;max-height:300px;overflow-y:auto;z-index:3;scrollbar-width:none}
+.al-res ul{position:relative;margin:0;padding:0;list-style:none}
+.al-hl{position:absolute;left:0;right:0;top:0;height:40px;border-radius:999px;background:rgba(236,236,232,.3);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 6px 18px rgba(0,0,0,.12);transition:transform .32s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.al-hl .al-kc{position:absolute;right:5px;top:5px;pointer-events:auto}
+.al-res::-webkit-scrollbar{display:none}
+.al-res .h{position:relative;z-index:1;font-size:12px;color:rgba(255,255,255,.75);padding:10px 0 6px 12px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.al-res .r{display:flex;align-items:center;gap:10px;height:40px;padding:0 5px 0 12px;border-radius:999px;font-size:15px;cursor:pointer;text-shadow:0 1px 10px rgba(0,0,0,.5);transition:background-color .15s,color .15s}
+.al-res .r{position:relative;z-index:1;color:rgba(255,255,255,.78);padding-right:46px}.al-res .r{transition:background-color .2s,box-shadow .2s,color .15s}.al-res .r:not(.on):hover{color:#fff;background:rgba(190,190,186,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}.al-res .r.on{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.al-res .mk{width:7px;height:7px;border-radius:50%;background:transparent;flex:none}.al-res .r.on .mk{background:#fff}
+.al-res .e{width:22px;text-align:center;font-size:18px}.al-res .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-kc{display:grid;place-items:center;width:34px;height:30px;border-radius:999px;background:#f5f5f3;color:#111}
+.al-key{display:flex;flex-direction:column;align-items:center;margin-top:48px}
+.al-swrap{position:absolute;left:-62px;top:0;width:44px;height:52px;display:grid;place-items:center}
+.al-foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;text-align:center}
+.al-sig{justify-self:center;display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.al-lamp{display:grid;grid-template-columns:repeat(15,2.2px);grid-auto-rows:2.2px;padding:3px;border-radius:4px;background:rgba(0,0,0,.35)}
+.al-lamp i{display:block}.al-lamp i.on{background:rgba(255,255,255,.16)}
+.al-lamp.red.lit i.on{background:#e0443e}.al-lamp.green.lit i.on{background:#1fb08a}
+.al-lamp.flash{animation:alf .24s ease-in-out 3}@keyframes alf{50%{opacity:.2}}
+.al-lk{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.85)}
+.al-row{position:relative;height:52px}
+.al-sw{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.7)!important;display:grid!important;place-items:center;font-size:18px;transition:opacity .3s,transform .3s}
+.al-sw:hover{background:rgba(255,255,255,.08)}
+.al-menu{position:absolute;left:-6px;bottom:62px;width:206px;padding:6px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;border-radius:20px;background:rgba(18,18,18,.66);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(255,255,255,.08);z-index:4;opacity:0;transform:translateY(8px) scale(.97);transform-origin:12px 100%;pointer-events:none;transition:opacity .18s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.al-menu.open{opacity:1;transform:none;pointer-events:auto}
+.al-mhl{position:absolute;left:6px;right:6px;top:6px;height:40px;border-radius:999px;background:#f5f5f3;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.al-menu button{position:relative;z-index:1;display:flex!important;align-items:center;gap:10px;height:40px;padding:0 14px;border-radius:999px;font-size:14px;line-height:1;white-space:nowrap;color:rgba(255,255,255,.82);transition:color .2s,background-color .15s}
+.al-menu button:not(.on):hover{background:rgba(255,255,255,.08);color:#fff}
+.al-menu button:not(.on):active{background:rgba(255,255,255,.14)}
+.al-menu button.on{color:#111}
+.al-menu .al-mi{width:18px;display:grid;place-items:center;font-size:14px}
+.al-menu .al-mi svg{display:block}
+.al-goo{position:absolute;inset:0;filter:url(#al-goo)}
+.al-cell{position:absolute;left:0;top:0;height:52px;background:#f5f5f3;transform-origin:center}
+.al-slot{transition:color .16s,opacity .22s ease!important;position:absolute;left:0;top:0;width:44px;height:52px;display:grid;place-items:center;color:#111;font-size:22px;font-weight:400;line-height:1;pointer-events:none;transition:color .16s,opacity .3s}
+.al-slot span{display:grid;place-items:center;animation:alin .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes alin{from{opacity:0;filter:blur(3px);transform:translateY(45%) scale(.86)}}
+.al-slot.no{color:#e5484d}
+.al-caret{position:absolute;left:0;top:16px;width:2px;height:20px;border-radius:2px;background:#111;pointer-events:none;transition:opacity .16s}
+.al-caret.on{animation:alb2 1.1s ease-in-out infinite alternate}@keyframes alb2{to{opacity:.25}}
+.al-code{position:absolute;left:0;top:0;height:52px;padding:0;border:0;opacity:0;font-size:16px;cursor:text}
+.al-done{position:absolute;top:0;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;color:#111;font-size:15px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .45s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.al-done.on{opacity:1;transform:none;transition-delay:.28s}
+.al-hint{margin:0;min-height:20px;font-size:13px;color:rgba(255,255,255,.72);min-height:20px;transition:color .2s}
+.al-ask{font-size:13px;opacity:.9;text-underline-offset:3px}.al-ask:hover{text-decoration:underline}
+.al-sum{position:absolute;left:40px;bottom:40px;max-width:520px}
+.al-line{margin:0;font:400 clamp(20px,1.7vw,26px)/1.3 'Source Sans 3','Inclusive Sans',sans-serif}
+.al-motif{height:8px;margin:18px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='8' viewBox='0 0 42 8'%3E%3Cg fill='%23FFFFFF' fill-opacity='.6'%3E%3Ccircle cx='4' cy='4' r='2.2'/%3E%3Crect x='16' y='2' width='4' height='4' rx='.6'/%3E%3Cpath d='M32 1.8l2.4 4.2h-4.8z'/%3E%3C/g%3E%3C/svg%3E") repeat-x}
+.al-who{margin:12px 0 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.78)}
+.al-tags{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.al-tags li{padding:5px 11px 6px;border:1.2px dotted rgba(255,255,255,.9);border-radius:999px;font-size:12px;line-height:1;white-space:nowrap}
+.al-demo{position:absolute;right:40px;bottom:40px;margin:0;font-size:12px;color:rgba(255,255,255,.55)}
+.al .hidden{display:none!important}
+@media (max-width:1000px){.al-res{right:calc(100% + 24px);width:150px}.al-sum{display:none}.al-name{font-size:48px}}
+@media (prefers-reduced-motion:reduce){.al *{animation-duration:1ms!important}}
+
+.ambi-locked .case,.ambi-locked .imgcta,.ambi-locked .secnav,.ambi-locked .onimg{visibility:hidden}
+.al-res .e svg,.al-sw svg{display:block;margin:auto}
+
+
+.al-fig{position:absolute;right:-62px;top:0;width:44px;height:52px;display:grid;place-items:center;transition:opacity .3s,right .6s cubic-bezier(.65,0,.2,1)}
+.al-fig .al-lamp{grid-area:1/1;padding:0;background:none}
+.al-fig .al-lamp i.on{background:transparent!important;transition:background-color .18s ease}
+.al-fig .al-lamp.red i.on{background:#e0443e!important}
+.al-fig.walk .al-lamp.red i.on{background:transparent!important}
+.al-fig.walk .al-lamp.green i.on{background:#1fb08a!important}
+.al-fig.gone{opacity:0;pointer-events:none}
+
+/* ---- request input: email (single line) + note (multi line) + add image/link + attachments ---- */
+.al-req{position:absolute;top:0;box-sizing:border-box;padding:14px 12px 12px 18px;display:flex;flex-direction:column;gap:8px;color:#111;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.al-req.on{opacity:1;pointer-events:auto;transition-delay:.22s}
+.al-req-mail{position:relative;margin-right:6px;padding-bottom:9px;border-bottom:1px solid rgba(17,17,17,.1)}
+.al-req-mail input{display:block;width:100%;height:24px;padding:0;border:0;outline:0;background:none;font:400 16px/24px 'Source Sans 3',sans-serif;color:#111}
+.al-req textarea{display:block;margin-right:6px;height:21px;max-height:84px;padding:0;border:0;outline:0;background:none;resize:none;font:400 15px/21px 'Source Sans 3',sans-serif;color:#111}
+.al-req input::placeholder,.al-req textarea::placeholder{color:rgba(17,17,17,.45)}
+.al-chips{display:none;flex-wrap:wrap;gap:6px;margin-right:6px}.al-chips.has{display:flex}
+.al-chip{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 4px;border-radius:999px;background:rgba(17,17,17,.06);font-size:13px;transition:background-color .15s;animation:alin .25s cubic-bezier(.22,1,.36,1) both}
+.al-chip:hover{background:rgba(17,17,17,.1)}
+.al-chip img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.al-chip .lk{width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.al-chip .t{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-chip .x{width:20px;height:20px;border-radius:50%;display:grid!important;place-items:center;color:rgba(17,17,17,.5);transition:background-color .15s,color .15s,transform .12s}
+.al-chip .x:hover{background:rgba(17,17,17,.1);color:#111}.al-chip .x:active{transform:scale(.86)}
+.al-req-bar{display:flex;align-items:center;justify-content:space-between;margin-left:-6px}
+.al-row{height:52px!important}
+/* ---- states for every pressable ---- */
+.al-sw{transition:background-color .18s,color .18s,border-color .18s,transform .12s,opacity .3s}
+.al-sw:hover{background:rgba(255,255,255,.1);border-color:#fff!important}
+.al-sw:active{transform:scale(.92)}
+.al-sw[aria-expanded="true"]{background:#f5f5f3;color:#111;border-color:#f5f5f3!important}
+.al-kc{transition:background-color .15s,transform .12s}.al-kc:hover{background:#fff}.al-kc:active{transform:scale(.88)}
+.al-res .r{transition:background-color .2s,box-shadow .2s,color .15s,transform .12s}.al-res .r:active{transform:scale(.98)}
+.al-ask,.al-back{transition:opacity .15s}.al-ask:active,.al-back:active{opacity:.55}
+.al-cell{transition:background-color .18s ease}
+.al-row.hov .al-cell{background:#fbfbf9}
+.al-cell.act{background:#fff}
+.al-hint,.al-ask,.al-cap,.al-back{text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.al-hint{color:rgba(255,255,255,.84)}
+
+/* ---- email: inline completion + domain chips (inside the box, never covers the note) ---- */
+.al-ghost{position:absolute;left:0;top:0;height:24px;font:400 16px/24px 'Source Sans 3',sans-serif;white-space:pre;pointer-events:none;overflow:hidden;right:0}
+.al-ghost .ty{color:transparent}.al-ghost .gh{color:rgba(17,17,17,.32)}
+.al-req-mail input{position:relative}
+.al-doms{display:flex;gap:6px;margin:-2px 6px 0 -4px;overflow-x:auto;scrollbar-width:none;display:none;padding:1px 4px}
+.al-doms::-webkit-scrollbar{display:none}
+.al-doms.has{display:flex;animation:aldoms .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes aldoms{from{opacity:0;transform:translateY(-4px)}}
+.al-dom{flex:none;height:28px;display:inline-flex!important;align-items:center;padding:0 10px;border-radius:999px;font-size:13.5px;color:rgba(17,17,17,.62);background:rgba(17,17,17,.05);cursor:pointer;transition:background-color .15s,color .15s,transform .12s,box-shadow .15s}
+.al-dom:hover{background:rgba(17,17,17,.09);color:#111}
+.al-dom:active{transform:scale(.94);background:rgba(17,17,17,.14)}
+.al-dom.on{background:#fff;color:#111;box-shadow:0 0 0 1px rgba(17,17,17,.12),0 1px 3px rgba(0,0,0,.08)}
+/* big box: no goo blur once it is a rectangle (crisp edge while it grows) */
+.al-goo.flat{filter:none}
+/* send: arrow lifts off, check draws in */
+.al-send svg{grid-area:1/1;transition:transform .42s cubic-bezier(.5,0,.2,1),opacity .3s}
+.al-send .ck{opacity:0}.al-send .ck path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s ease .22s}
+
+/* ---- clear buttons (search band + email) ---- */
+.al-sx{position:absolute;z-index:4;width:22px;height:22px;display:grid!important;place-items:center;color:rgba(255,255,255,.55);cursor:pointer;border-radius:50%;transition:color .15s,opacity .2s}
+.al-sx:hover{color:rgba(255,255,255,.85)}.al-sx:active{color:#fff}
+.al-sx svg{transition:transform .12s}.al-sx:active svg{transform:scale(.86)}
+.al-sx.hidden{opacity:0;pointer-events:none}
+.al-fld{position:relative}
+.al-req-mail input{padding-right:26px!important;box-sizing:border-box}
+.al-ex{position:absolute;right:0;top:4px;width:16px;height:16px;display:grid!important;place-items:center;color:rgba(17,17,17,.28);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .15s,color .15s,transform .12s}
+.al-req-mail.filled .al-ex{opacity:1;pointer-events:auto}
+.al-ex:hover{color:rgba(17,17,17,.5)}.al-ex:active{color:rgba(17,17,17,.7);transform:scale(.86)}
+/* ---- floating label ---- */
+.al-req-mail{padding-top:0;transition:padding-top .22s cubic-bezier(.22,1,.36,1),border-color .2s}
+.al-lab{position:absolute;left:0;top:0;font:400 16px/24px 'Source Sans 3',sans-serif;color:rgba(17,17,17,.45);pointer-events:none;transform-origin:0 0;transition:transform .22s cubic-bezier(.22,1,.36,1),color .2s}
+.al-req-mail.up{padding-top:15px}
+.al-req-mail.up .al-lab{transform:translateY(-3px) scale(.72);color:rgba(17,17,17,.5)}
+.al-req-mail.bad{border-color:#e0443e}.al-req-mail.bad .al-lab{color:#e0443e}
+/* ---- request box: hover + focused (no ring; the box brightens, the active field's line darkens) ---- */
+.al-cell{transition:background-color .22s ease}
+.al-row:has(.al-req.on:hover) .al-cell{background:#fafaf8}
+.al-row:has(.al-req.on.foc) .al-cell{background:#fff}
+.al-req-mail{transition:padding-top .22s cubic-bezier(.22,1,.36,1),border-color .2s}
+.al-req-mail:focus-within{border-bottom-color:#111}
+.al-req-mail.bad,.al-req-mail.bad:focus-within{border-bottom-color:#e0443e}
+.al .al-req input:focus-visible,.al .al-req textarea:focus-visible{outline:none}
+
+/* ---- one circle-button language for the whole lock ----
+   rest: hairline ring, no fill · hover: ring darkens + faint tint · pressed: scale .92
+   open / primary: filled with the surface's ink · disabled: faint ring, faint icon
+   (on the dark page the ink is #f5f5f3 — the key-type switch; inside the light box the ink is #111) */
+.al-add,.al-send,.al-lok{box-sizing:border-box;border-radius:50%;display:grid!important;place-items:center;color:#111;box-shadow:inset 0 0 0 1px rgba(17,17,17,.2);cursor:pointer;transition:background-color .18s,color .18s,box-shadow .18s,transform .12s}
+.al-add,.al-send{width:36px;height:36px}
+.al-add:hover,.al-lok:hover,.al-send:not(.off):hover{box-shadow:inset 0 0 0 1px rgba(17,17,17,.5);background:rgba(17,17,17,.04)}
+.al-add:active,.al-lok:active,.al-send:not(.off):active{transform:scale(.92);background:rgba(17,17,17,.1)}
+.al-add.on,.al-send:not(.off){background:#111;color:#f5f5f3;box-shadow:inset 0 0 0 1px #111}
+.al-add.on:hover,.al-send:not(.off):hover{background:#2b2b2b;box-shadow:inset 0 0 0 1px #2b2b2b}
+.al-send.off{color:rgba(17,17,17,.25);box-shadow:inset 0 0 0 1px rgba(17,17,17,.1);cursor:default}
+.al-send{position:relative;overflow:hidden}.al-send .ck{display:none}
+.al-add svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+/* link field: same underline field as the email line */
+.al-linkin{display:flex;align-items:center;gap:8px;margin-right:6px;padding-bottom:6px;border-bottom:1px solid rgba(17,17,17,.1);transition:border-color .2s;animation:aldoms .3s cubic-bezier(.22,1,.36,1) both}
+.al-linkin.hidden{display:none}
+.al-linkin:focus-within{border-bottom-color:#111}
+.al-linkin input{flex:1;min-width:0;height:28px;padding:0;border:0;outline:0;background:none;font:400 15px/28px 'Source Sans 3',sans-serif;color:#111}
+.al-linkin input::placeholder{color:rgba(17,17,17,.45)}
+.al-linkin:has(input.bad){border-bottom-color:#e0443e}
+.al-lok{width:28px;height:28px;flex:none}
+.al .al-linkin input:focus-visible{outline:none}
+.al-send:not(.off):active,.al-add.on:active{background:#000;box-shadow:inset 0 0 0 1px #000}
+
+/* ================= connect to the site's navbar language =================
+   paper circle (#F4F4F2) at rest · dotted 1.2px ring = hover / selected (like the rail numbers + section nav)
+   name slides out in a dotted pill on hover · pressed: scale .94 + #E4E4E1 · motion curve (.65,0,.2,1) */
+.al-sw,.al-add,.al-send,.al-lok,.al-menu button{position:relative;background:#F4F4F2!important;color:#111!important;border:0!important;box-shadow:none!important}
+.al-sw::before,.al-add::before,.al-send::before,.al-lok::before,.al-menu button::before{content:"";position:absolute;inset:2px;border-radius:50%;border:1.2px dotted #111;opacity:0;transition:opacity .3s ease;pointer-events:none}
+.al-sw:hover::before,.al-sw[aria-expanded="true"]::before,.al-add:hover::before,.al-add.on::before,.al-lok:hover::before,.al-send:not(.off)::before,.al-menu button:hover::before,.al-menu button.on::before,.al-menu button:focus-visible::before{opacity:1}
+.al-sw:active,.al-add:active,.al-lok:active,.al-send:not(.off):active,.al-menu button:active{transform:scale(.94);background:#E4E4E1!important}
+.al-send.off{color:rgba(17,17,17,.3)!important;cursor:default}
+.al-send.off:hover::before{opacity:0}
+/* inside the light box the paper circle needs a touch more tone to read */
+.al-req .al-add,.al-req .al-send,.al-req .al-lok{background:#ECECE9!important}
+.al-req .al-add:active,.al-req .al-send:not(.off):active,.al-req .al-lok:active{background:#E4E4E1!important}
+.al-add svg{transform:none!important}
+/* key-type picker = the section nav: a column of paper circles above the switch */
+.al-menu{left:0!important;bottom:56px!important;width:44px!important;padding:0!important;gap:6px!important;flex-direction:column!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;transform:none!important;overflow:visible}
+.al-mhl{display:none!important}
+.al-menu button{width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;justify-content:center;gap:0!important;opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,background-color .2s!important}
+.al-menu.open button{opacity:1;transform:none;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1),background-color .2s!important}
+.al-menu.open button:nth-child(4){transition-delay:0s}.al-menu.open button:nth-child(3){transition-delay:.05s}.al-menu.open button:nth-child(2){transition-delay:.1s}
+.al-menu .al-mi{width:auto!important;font-size:16px!important}
+.al-menu button.on{color:#111!important}
+.al-mt{position:absolute;left:50px;top:50%;box-sizing:border-box;height:32px;display:flex;align-items:center;padding:0 12px;border-radius:16px;background:#F4F4F2;border:1.2px dotted #111;font:400 12.5px/1 'Source Sans 3','Inclusive Sans',sans-serif;color:#111;white-space:nowrap;pointer-events:none;clip-path:inset(0 100% 0 0 round 16px);opacity:0;transform:translate(-6px,-50%);transition:clip-path .45s cubic-bezier(.65,0,.2,1),transform .45s cubic-bezier(.65,0,.2,1),opacity .2s ease}
+.al-menu.open button:hover .al-mt,.al-menu.open button:focus-visible .al-mt,.al-menu.open button.on .al-mt{clip-path:inset(0 0 0 0 round 16px);opacity:1;transform:translate(0,-50%)}
+.al-menu.open:hover button.on:not(:hover) .al-mt{clip-path:inset(0 100% 0 0 round 16px);opacity:0}
+/* tags: domains + added link — the site's dotted tag pill; selected gets the rail's ink dot */
+.al-dom,.al-chip{background:transparent!important;border:1.2px dotted rgba(17,17,17,.35);box-shadow:none!important;color:rgba(17,17,17,.62)}
+.al-dom{height:26px!important;padding:0 10px!important;box-sizing:border-box}
+.al-dom:hover,.al-chip:hover{border-color:#111;color:#111}
+.al-dom:active{transform:scale(.94);background:#E4E4E1!important}
+.al-dom.on{border-color:#111;color:#111}
+.al-chip{color:#111;height:26px;box-sizing:border-box}
+.al-chip .lk{background:none!important}
+/* matches: selected row = dotted ring, same as everywhere else */
+.al-hl{box-shadow:0 6px 18px rgba(0,0,0,.12)!important}
+.al-hl::before{content:"";position:absolute;inset:2px;border-radius:999px;border:1.2px dotted rgba(255,255,255,.9);pointer-events:none}
+.al-arc path:not(.band){stroke-width:1.2;stroke-dasharray:.1 3;stroke-linecap:round}
+
+/* passcode characters: true regular weight */
+.al-slot{font-family:'Source Sans 3',sans-serif!important;font-weight:400!important;font-synthesis:none}
+
+/* supporting line waits for the box: fades out before the morph, back in once the box has settled */
+.al-foot{transition:opacity .35s ease}
+.al-foot.fh{opacity:0;transition:opacity .12s ease}
+/* hover must read even when a button already shows its ring (send enabled, switch open):
+   hover = tone darkens + icon nudges · pressed = deeper tone + scale .9 */
+.al-sw svg,.al-send svg,.al-sw,.al-add svg{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.al-req .al-send:not(.off):hover{background:#DEDED9!important}
+.al-send:not(.off):hover .ar{transform:translateY(-2px)}
+.al-req .al-send:not(.off):active{background:#D2D2CD!important;transform:scale(.9)}
+.al-sw:hover,.al-menu button:hover{background:#E9E9E5!important}
+.al-sw:active,.al-menu button:active{background:#DEDED9!important;transform:scale(.9)}
+
+/* ---- search: a paper circle on the sphere's rim that stretches along it (like the section nav pill) ---- */
+.al-arc path.band{stroke:#F4F4F2!important;stroke-width:30!important}
+.al-arc path:not(.band){stroke:#111!important;stroke-width:1.2;stroke-dasharray:.1 3;opacity:0;fill:none;transition:opacity .3s ease}
+.al-arc path.on{opacity:1}
+.al-sx{color:rgba(17,17,17,.32)!important}.al-sx svg path{stroke:#F4F4F2!important}
+.al-sx:hover{color:rgba(17,17,17,.55)!important}.al-sx:active{color:#111!important}
+.al-sbtn{position:absolute;z-index:5;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#F4F4F2;color:#111;display:grid!important;place-items:center;cursor:pointer;transition:background-color .2s,transform .2s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.al-sbtn::before{content:"";position:absolute;inset:2px;border-radius:50%;border:1.2px dotted #111;opacity:0;transition:opacity .3s ease}
+.al-sbtn:hover{background:#E9E9E5}.al-sbtn:hover::before,.al-sbtn:focus-visible::before{opacity:1}
+.al-sbtn:active{transform:scale(.9);background:#DEDED9}
+.al-sbtn.gone{opacity:0;pointer-events:none}
+.al-slab{position:absolute;right:36px;top:50%;box-sizing:border-box;height:30px;display:flex;align-items:center;padding:0 12px;border-radius:15px;background:#F4F4F2;border:1.2px dotted #111;font:400 12.5px/1 'Source Sans 3','Inclusive Sans',sans-serif;color:#111;white-space:nowrap;pointer-events:none;clip-path:inset(0 0 0 100% round 15px);opacity:0;transform:translate(6px,-50%);transition:clip-path .45s cubic-bezier(.65,0,.2,1),transform .45s cubic-bezier(.65,0,.2,1),opacity .2s ease}
+.al-sbtn:hover .al-slab,.al-sbtn:focus-visible .al-slab{clip-path:inset(0 0 0 0 round 15px);opacity:1;transform:translate(0,-50%)}
+.al-gl .al-blink{color:#111}
+
+/* ---- search made of the orb's own material: smoked glass + a dotted rim of light, not paper ---- */
+.al-arc path.band{stroke:rgba(14,14,14,.42)!important;stroke-width:30!important}
+.al-arc path:not(.band){stroke:#fff!important;stroke-dasharray:.1 3.2;opacity:0}
+.al-arc path.on{opacity:.5}.al-arc path.on.foc{opacity:1}
+.al-sx{color:rgba(255,255,255,.4)!important}.al-sx svg path{stroke:#1a1a1a!important}
+.al-sx:hover{color:rgba(255,255,255,.7)!important}.al-sx:active{color:#fff!important}
+.al-sbtn{background:rgba(14,14,14,.42)!important;color:#fff!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.al-sbtn::before{border-color:#fff!important;opacity:.5!important}
+.al-sbtn:hover{background:rgba(14,14,14,.58)!important}.al-sbtn:hover::before,.al-sbtn:focus-visible::before{opacity:1!important}
+.al-sbtn:active{background:rgba(14,14,14,.7)!important}
+.al-slab{background:rgba(14,14,14,.5)!important;border-color:rgba(255,255,255,.9)!important;color:#fff!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.al-gl .al-blink{color:#fff}
+/* request mode / sent / unlocking: the orb is decoration only */
+.al-arc,.al-gl,.al-sbtn,.al-sx,.al-res{transition:opacity .3s ease}
+.al.al-deco .al-arc,.al.al-deco .al-gl,.al.al-deco .al-sbtn,.al.al-deco .al-sx,.al.al-deco .al-res,.al.al-deco .al-q{opacity:0!important;pointer-events:none!important}
+
+/* ---- consensus: everything that belongs to the orb is ONE material —
+   pale frosted glass + a dotted rim of light (same as the matches list), white text.
+   Solid paper is only for where you type the key (the four cells, the request box). ---- */
+.al-sbtn{display:none!important}
+.al-arc path.band{stroke:rgba(236,236,232,.24)!important;stroke-width:30!important}
+.al-arc path.on{opacity:.7!important}.al-arc path.on.foc{opacity:1!important}
+.al-gl span{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* the band arrives as a dot of light that pops, then stretches around the orb */
+@keyframes alpop{0%{stroke-width:0}70%{stroke-width:34px}100%{stroke-width:30px}}
+.al.on .al-arc path.band{animation:alpop .38s cubic-bezier(.2,.8,.2,1) .45s both}
+/* clear + return keys: same small white disc */
+.al-sx{color:#F4F4F2!important}.al-sx svg path{stroke:#111!important}
+.al-sx:hover{color:#fff!important}.al-sx:active svg{transform:scale(.86)}
+
+/* content leaves first, then the box folds — the send button never sits outside its own box */
+.al-req.fold,.al-req.fold.on{opacity:0!important;pointer-events:none!important;transition:opacity .14s ease!important;transition-delay:0s!important}
+
+.al-foot{will-change:transform}
+
+/* domain row opens/closes as a smooth height change; the box follows it frame by frame */
+.al-doms{display:flex!important;max-height:0;opacity:0;margin-top:-8px!important;overflow:hidden;pointer-events:none;animation:none!important;
+  transition:max-height .32s cubic-bezier(.22,1,.36,1),margin-top .32s cubic-bezier(.22,1,.36,1),opacity .18s ease}
+.al-doms.has{max-height:30px;opacity:1;margin-top:-2px!important;pointer-events:auto;transition:max-height .32s cubic-bezier(.22,1,.36,1),margin-top .32s cubic-bezier(.22,1,.36,1),opacity .25s ease .08s}
+
+/* ---- add: who it's from (Link / Photo) -> a sender card inside the field ---- */
+.al-addw{display:flex;align-items:center;gap:6px}
+.al-req .al-add.on svg{transform:rotate(45deg)!important}
+.al-opts{display:flex;gap:6px}
+.al-opt{height:30px;box-sizing:border-box;display:inline-flex!important;align-items:center;gap:6px;padding:0 12px 0 10px;border-radius:15px;border:1.2px dotted rgba(17,17,17,.35);font:400 13px/1 'Source Sans 3','Inclusive Sans',sans-serif;color:#111;cursor:pointer;
+  clip-path:inset(0 100% 0 0 round 15px);opacity:0;pointer-events:none;transform:translateX(-6px);transition:clip-path .45s cubic-bezier(.65,0,.2,1),transform .45s cubic-bezier(.65,0,.2,1),opacity .2s ease,border-color .2s,background-color .2s}
+.al-opts.open .al-opt{clip-path:inset(0 0 0 0 round 15px);opacity:1;pointer-events:auto;transform:none}
+.al-opts.open .al-opt:nth-child(2){transition-delay:.05s,.05s,.05s,0s,0s}
+.al-opt:hover,.al-opt:focus-visible{border-color:#111;background:rgba(17,17,17,.04)}
+.al-opt:active{transform:scale(.94)!important;background:#E4E4E1}
+.al .al-opt:focus-visible{outline:none}
+.al-from{display:flex;align-items:center;gap:10px;margin-right:6px;padding:8px 8px 8px 8px;border-radius:14px;background:#F4F4F2;animation:aldoms .3s cubic-bezier(.22,1,.36,1) both}
+.al-from.hidden{display:none}
+.al-from .av{flex:none;position:relative;width:34px;height:34px;border-radius:50%;background:#E4E4E1;display:grid;place-items:center;overflow:hidden;font:400 13px/1 'Source Sans 3',sans-serif;color:#111}
+.al-from .av::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1.2px dotted rgba(17,17,17,.55)}
+.al-from .av img{width:100%;height:100%;object-fit:cover}
+.al-from .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.al-from .nm{font:400 14px/1.2 'Source Sans 3','Inclusive Sans',sans-serif;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-from .nm.muted{color:rgba(17,17,17,.45)}
+.al-from .sb{font:400 12px/1.2 'Source Sans 3','Inclusive Sans',sans-serif;color:rgba(17,17,17,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-fx{flex:none;width:20px;height:20px;display:grid!important;place-items:center;color:rgba(17,17,17,.28);cursor:pointer;transition:color .15s,transform .12s}
+.al-fx:hover{color:rgba(17,17,17,.5)}.al-fx:active{color:rgba(17,17,17,.7);transform:scale(.86)}
+
+/* underlines are dotted, like every other line on the site */
+.al-req-mail,.al-linkin{border-bottom-width:1.2px!important;border-bottom-style:dotted!important;border-bottom-color:rgba(17,17,17,.3)}
+.al-req-mail:focus-within,.al-linkin:focus-within{border-bottom-color:#111}
+.al-req-mail.bad,.al-req-mail.bad:focus-within,.al-linkin:has(input.bad){border-bottom-color:#e0443e}
+/* search band: no dotted rim — the band alone is quiet enough */
+.al-arc path:not(.band){display:none!important}

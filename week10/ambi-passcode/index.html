@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ambi passcode · Text input · Week 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inclusive+Sans&amp;family=Source+Sans+3:wght@400&amp;display=swap">
+<style>
+  :root{--paper:#F5F5F3;--card:#F4F4F2;--ink:#111;--mute:rgba(17,17,17,.55);--line:rgba(17,17,17,.14);--night:#161616}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 'Inclusive Sans','Source Sans 3',sans-serif;-webkit-font-smoothing:antialiased}
+  .num,td.n,.k{font-family:'Source Sans 3','Inclusive Sans',sans-serif}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  header{padding:56px 0 28px}
+  .eyebrow{font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+  .eyebrow .dots{display:inline-flex;gap:5px;align-items:center}
+  .eyebrow .dots i{display:block;width:5px;height:5px;background:var(--ink);opacity:.5}
+  .eyebrow .dots i:nth-child(1){border-radius:50%}.eyebrow .dots i:nth-child(3){width:0;height:0;background:none;border-left:3px solid transparent;border-right:3px solid transparent;border-bottom:5px solid var(--ink)}
+  h1{font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.02em;margin:18px 0 18px}
+  .lede{max-width:640px;font-size:18px;color:rgba(17,17,17,.75);margin:0}
+  .links{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;border:1.2px dotted var(--ink);text-decoration:none;font-size:14px;background:var(--card);transition:background-color .2s,transform .12s}
+  .pill:hover{background:#E9E9E5}.pill:active{transform:scale(.94);background:#DEDED9}
+  .stage{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/10;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+  .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .cap{font-size:13px;color:var(--mute);margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+  .cap b{font-weight:400;color:var(--ink)}
+  section{padding:64px 0 8px}
+  .rule{height:8px;background:radial-gradient(circle,rgba(17,17,17,.35) 1px,transparent 1.4px) 0 50%/7px 8px repeat-x;margin:0 0 28px}
+  h2{font-weight:400;font-size:30px;letter-spacing:-.01em;margin:0 0 8px}
+  h2 + p{margin:0 0 26px;color:rgba(17,17,17,.7);max-width:720px}
+  h3{font-weight:400;font-size:18px;margin:34px 0 14px;display:flex;align-items:baseline;gap:10px}
+  h3 .num{font-size:13px;color:var(--mute)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:400;color:var(--mute);font-size:13px}
+  td:first-child{width:30%}
+  .ok{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.2px dotted var(--ink);position:relative;top:3px;margin-right:8px}
+  .ok::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  figure{margin:0}
+  figure .im{background:var(--night);border-radius:14px;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/3;padding:10px}
+  figure .im img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px;min-height:0}
+  figure .im{min-height:0}
+  figcaption{font-size:14px;margin-top:9px;display:flex;flex-direction:column;gap:2px}
+  figcaption span{font-size:13px;color:var(--mute)}
+  .strip{margin:0 0 30px}
+  .strip .im{aspect-ratio:auto;padding:0;place-items:stretch}
+  .strip .im img{width:100%;height:auto;border-radius:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  .sw{display:flex;gap:14px;align-items:center;margin:0 0 14px}
+  .chip{width:72px;height:52px;border-radius:18px;flex:none}
+  .chip.paper{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+  .chip.glass{background:linear-gradient(135deg,#4a4a48,#1c1c1c);position:relative}
+  .chip.glass::after{content:"";position:absolute;inset:10px 8px;border-radius:999px;background:rgba(236,236,232,.24)}
+  .chip.ring{background:var(--card);position:relative;border-radius:50%;width:52px}
+  .chip.ring::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1.2px dotted var(--ink)}
+  .sw p{margin:0;font-size:15px}.sw p span{display:block;font-size:13px;color:var(--mute)}
+  .k{display:inline-block;min-width:22px;height:22px;padding:0 6px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:12px;line-height:20px;text-align:center;margin-right:4px}
+  footer{padding:70px 0 60px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="num">Week 10</span><span class="dots"><i></i><i></i><i></i></span><span>Advanced text input</span></div>
+    <h1>ambi passcode</h1>
+    <p class="lede">The lock on the one private case study in my portfolio. Open project 05 and you meet a four-key passcode field. The keys are icons I drew to stand for me, found by spinning or searching the sphere. If you don't have a key, the same field turns into a request box that emails me.</p>
+    <div class="links">
+      <a class="pill" href="prototype.html" target="_blank" rel="noopener">Open full screen ↗</a>
+      <a class="pill" href="https://github.com/dwan11/Adv-Interface/tree/main/week10/ambi-passcode">Code</a>
+      <a class="pill" href="../../index.html#week10">All weeks</a>
+    </div>
+  </header>
+
+  <div class="stage"><iframe src="prototype.html" title="ambi passcode, live prototype" loading="eager"></iframe></div>
+  <p class="cap"><span>Live prototype · click inside it.</span><span>Demo keys: <b>Letters 1111</b> · <b>Emoji 🎂💙💚🎂</b> · <b>Icons beijing, la, london, heart</b></span><span>↺ Lock again replays it.</span></p>
+
+  <section id="brief">
+    <div class="rule"></div>
+    <h2>Brief → where it lives</h2>
+    <p>One component with two modes. Passcode mode is for people who have a key. Request mode is for people who don't. Together they cover every requirement in the brief.</p>
+    <table>
+      <tr><th>Requirement</th><th>In this design</th></tr>
+      <tr><td><span class="ok"></span>Zero state / hint</td><td>"Enter the key Amanda gave you", "Search keys", "Your email", "Add a note (optional)". The supporting line under the field changes with every state.</td></tr>
+      <tr><td><span class="ok"></span>Add action · Image</td><td>＋ → Photo. Becomes the avatar on a "who this is from" card.</td></tr>
+      <tr><td><span class="ok"></span>Add action · Link</td><td>＋ → Link. A LinkedIn profile turns into a name card, e.g. linkedin.com/in/sam-lee → Sam Lee.</td></tr>
+      <tr><td><span class="ok"></span>See added files in the field</td><td>The sender card sits inside the box with its photo, name and link, plus ✕ to remove it. The chosen key icons sit inside the passcode cells.</td></tr>
+      <tr><td><span class="ok"></span>Single-line input</td><td>Four-cell passcode, email line, search band.</td></tr>
+      <tr><td><span class="ok"></span>Multi-line input</td><td>The note grows from one line up to four, and the box grows with it frame by frame.</td></tr>
+      <tr><td><span class="ok"></span>Optional model selector</td><td>Key type: Icons / Emoji / Letters &amp; numbers.</td></tr>
+      <tr><td><span class="ok"></span>Enabled · Hover · Pressed · Selected</td><td>On every pressable part: cells, circle buttons, options, domain tags, match rows. See States below.</td></tr>
+      <tr><td><span class="ok"></span>Reference patterns (M3, HIG)</td><td>Supporting text, error text, clear ⓧ buttons, and combo-box suggestions: email domains and search matches.</td></tr>
+    </table>
+  </section>
+
+  <section id="modes">
+    <div class="rule"></div>
+    <h2>One input, two modes</h2>
+    <p>"No key? Ask Amanda" doesn't open a new form. The four cells merge into one pill, then the pill grows into the request box. The supporting line waits until the box has settled.</p>
+    <figure class="strip"><div class="im"><img src="shots/m-morph.png" alt="Four passcode cells merging into a pill, then expanding into the request box"></div><figcaption>Passcode → request · 0 – 900 ms</figcaption></figure>
+  </section>
+
+  <section id="states">
+    <div class="rule"></div>
+    <h2>States</h2>
+    <p>One rule, borrowed from my portfolio's navigation: paper at rest, a dotted ring for hover and selected, a small press-in (scale .94) for pressed. Next to the sphere, the selected match uses the same ring drawn in light.</p>
+
+    <h3><span class="num">01</span>Passcode field</h3>
+    <div class="grid">
+      <figure><div class="im"><img src="shots/p-enabled.png" alt=""></div><figcaption>Enabled<span>Hint: enter the key Amanda gave you</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-hover.png" alt=""></div><figcaption>Hover<span>All four cells brighten a touch</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-pressed.png" alt=""></div><figcaption>Pressed / focused<span>The pressed cell turns white; the caret jumps to it and the hint explains how to search</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-focus.png" alt=""></div><figcaption>Focused · letters<span>Selector shows Aa</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-filled.png" alt=""></div><figcaption>Typing<span>Caret stretches as it travels to the next cell</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-error.png" alt=""></div><figcaption>Error<span>Staggered wobble, red text, "Not that one"</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-success.png" alt=""></div><figcaption>Success<span>Cells merge into "✓ Unlocked"; the signal turns green</span></figcaption></figure>
+    </div>
+
+    <h3><span class="num">02</span>Key-type selector · model selector</h3>
+    <div class="grid">
+      <figure><div class="im"><img src="shots/s-closed.png" alt=""></div><figcaption>Enabled<span>Paper circle showing the current type</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/s-hover.png" alt=""></div><figcaption>Hover<span>Dotted ring, tone deepens</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/s-pressed.png" alt=""></div><figcaption>Pressed<span>Scale .9</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/s-open.png" alt=""></div><figcaption>Selected / open<span>Options rise one by one; the current type keeps its name label</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/s-option.png" alt=""></div><figcaption>Option hover<span>Name slides out in a dotted pill</span></figcaption></figure>
+    </div>
+
+    <h3><span class="num">03</span>Search band · combo box</h3>
+    <div class="grid wide">
+      <figure><div class="im"><img src="shots/q-default.png" alt=""></div><figcaption>Enabled<span>Frosted band wrapped around the sphere</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/q-focus.png" alt=""></div><figcaption>Focused<span>Placeholder clears, the caret sits right after the icon</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/q-matches.png" alt=""></div><figcaption>Typing · matches<span>Matches listed beside the sphere; ↑↓ to move, Return inserts</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/q-rowhover.png" alt=""></div><figcaption>Row hover · selected<span>Hover is a faint glass; selected is a dotted pill with ↵</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/q-nomatch.png" alt=""></div><figcaption>No match<span>Counter reads "no match"; ⓧ clears</span></figcaption></figure>
+    </div>
+
+    <h3><span class="num">04</span>Request box</h3>
+    <div class="grid">
+      <figure><div class="im"><img src="shots/r-enabled.png" alt=""></div><figcaption>Enabled<span>Zero state</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-focus.png" alt=""></div><figcaption>Focused<span>Box turns white, the dotted line turns ink</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-complete.png" alt=""></div><figcaption>Typing · suggestions<span>After @: inline completion plus 3 domain tags</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-error.png" alt=""></div><figcaption>Error<span>Red line and label, a specific message below</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-multiline.png" alt=""></div><figcaption>Multi-line<span>Note grows, the box follows</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-add.png" alt=""></div><figcaption>Add · open<span>＋ turns into ×, Link and Photo slide out</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-link.png" alt=""></div><figcaption>Adding a link<span>Same underline field as the email line</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-card-link.png" alt=""></div><figcaption>Added · link<span>Name read from the LinkedIn URL</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-card.png" alt=""></div><figcaption>Added · link + photo<span>Visible inside the field, removable</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/r-sent.png" alt=""></div><figcaption>Sent<span>Box folds back into one pill</span></figcaption></figure>
+    </div>
+
+    <h3><span class="num">05</span>Send button</h3>
+    <div class="grid">
+      <figure><div class="im"><img src="shots/b-send-disabled.png" alt=""></div><figcaption>Disabled<span>No valid email yet</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/b-send-enabled.png" alt=""></div><figcaption>Enabled<span>Dotted ring, ink arrow</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/b-send-hover.png" alt=""></div><figcaption>Hover<span>Tone deepens, arrow nudges up 2px</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/b-send-pressed.png" alt=""></div><figcaption>Pressed<span>Deeper tone, scale .9</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="motion">
+    <div class="rule"></div>
+    <h2>Motion</h2>
+    <p>Motion follows one-time-code inputs: the cells live inside a goo filter, so neighbours melt into each other when they merge. Every size change runs on one spring, so the box, its content and the line below always move together.</p>
+    <figure class="strip"><div class="im"><img src="shots/m-accept.png" alt=""></div><figcaption>Accept · each cell pops 1 → 4 (110 ms apart), then all four merge into one pill</figcaption></figure>
+    <figure class="strip"><div class="im"><img src="shots/m-reject.png" alt=""></div><figcaption>Reject · a quick check dip, then a staggered wobble (40 ms apart) in red</figcaption></figure>
+    <figure class="strip"><div class="im"><img src="shots/m-send.png" alt=""></div><figcaption>Send · content fades first (140 ms), then the box folds into "✓ Sent"; the button never leaves its box</figcaption></figure>
+    <figure class="strip"><div class="im"><img src="shots/m-search.png" alt=""></div><figcaption>Search arrives · a dot of light pops on the sphere's rim, then stretches around it (520 ms)</figcaption></figure>
+  </section>
+
+  <section id="system">
+    <div class="rule"></div>
+    <h2>System</h2>
+    <p>Everything is taken from amandawan.com: paper, ink, the dotted ring, Inclusive Sans with Source Sans for figures.</p>
+    <div class="two">
+      <div>
+        <h3><span class="num">A</span>Material</h3>
+        <div class="sw"><span class="chip paper"></span><p>Paper #F4F4F2<span>Only where you type: the cells and the request box</span></p></div>
+        <div class="sw"><span class="chip glass"></span><p>Frosted glass<span>Everything that belongs to the sphere: the search band and match rows</span></p></div>
+        <div class="sw"><span class="chip ring"></span><p>Dotted ring 1.2px<span>Hover and selected, everywhere</span></p></div>
+        <h3><span class="num">B</span>Structure</h3>
+        <table>
+          <tr><td>Cell</td><td class="n">44 × 52 · 8 gap · one 52-high pill (radius 26) when merged</td></tr>
+          <tr><td>Request box</td><td class="n">340 wide · padding 14 / 12 / 12 / 18 · radius 24</td></tr>
+          <tr><td>Circle buttons</td><td class="n">44 on the page · 36 inside the box · 30 on the sphere</td></tr>
+          <tr><td>Search band</td><td class="n">210 long · 30 thick · radius 158 around the sphere</td></tr>
+          <tr><td>Type</td><td>Inclusive Sans 400 for words; Source Sans 3 for figures and keys</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3><span class="num">C</span>Motion values</h3>
+        <table>
+          <tr><td>Box size</td><td class="n">spring k 260, d 32 · height k 230, d 30</td></tr>
+          <tr><td>Merge</td><td class="n">critically damped · k 160, d 25.3</td></tr>
+          <tr><td>Labels, options</td><td class="n">cubic-bezier(.65, 0, .2, 1) · 450 ms, slide out with clip-path</td></tr>
+          <tr><td>Supporting line</td><td class="n">out 120 ms · in 350 ms once the box has settled</td></tr>
+          <tr><td>Signal figure</td><td>red standing figure → green pair, dissolving pixel by pixel</td></tr>
+        </table>
+        <h3><span class="num">D</span>Keys</h3>
+        <table>
+          <tr><td><span class="k">↑</span><span class="k">↓</span></td><td>Move through matches, or cycle email domains</td></tr>
+          <tr><td><span class="k">Return</span></td><td>Insert the selected key · accept a domain</td></tr>
+          <tr><td><span class="k">Tab</span> <span class="k">→</span></td><td>Accept the inline email completion</td></tr>
+          <tr><td><span class="k">Esc</span></td><td>Clear search, then leave it · close the add menu</td></tr>
+          <tr><td><span class="k">⌫</span></td><td>Step back one cell</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>Amanda Wan · Advanced Interface Design · Fall 2026 · Built for amandawan.com</footer>
+</div>
+</body>
+</html>
