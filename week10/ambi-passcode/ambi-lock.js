@@ -112,6 +112,7 @@
 
   /* ---------- stippled sphere ---------- */
   var DOTS = []; (function () { var N = 5200; for (var i = 0; i < N; i++) { var y = 1 - (i + .5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * 2.39996 + Math.sin(i * 12.9898) * .2; DOTS.push({ x: r * Math.cos(th), y: y, z: r * Math.sin(th), k: (Math.sin(i * 78.233) * 43758.5) % 1 }); } })();
+  var spin = { px: 0, py: 0, vx: 0, vy: 0, auto: 1 };
   var rot = { x: -.28, y: 0 }, target = null, drag = null, dragMoved = false, over = false, lightT = null, L = { x: 160, y: 160 }, proj = [], RS = 132, C = 160;
   function project(p, cx, sx, cy, sy) {
     var x1 = p.x * cy + p.z * sy, z1 = -p.x * sy + p.z * cy;
@@ -129,10 +130,11 @@
     for (var i = 0; i < DOTS.length; i++) {
       var d = DOTS[i], p = project(d, cx, sx, cy, sy);
       if (p.z < -.02) continue;
-      var dl = Math.hypot(p.x - L.x, p.y - L.y), beam = Math.exp(-dl * dl / (2 * 52 * 52));
+      var ddx = p.x - L.x, ddy = p.y - L.y, beam = Math.exp(-(ddx * ddx + ddy * ddy) / 5408);
       var nx = (p.x - C) / RS, ny = (p.y - C) / RS, lam = Math.max(0, -.45 * nx - .55 * ny + .7 * p.z);
       var rim = Math.pow(1 - p.z, 2.2);
-      var ring = .7 + .3 * Math.sin(Math.acos(Math.max(-1, Math.min(1, d.y))) * 16 - t * .5);
+      if (d.ph === undefined) d.ph = Math.acos(Math.max(-1, Math.min(1, d.y))) * 16;
+      var ring = .7 + .3 * Math.sin(d.ph - t * .5);
       var a = (.24 + .45 * lam * ring + .5 * rim + .8 * beam) * (d.k > .35 ? 1 : .45);
       if (d.k > .5 + .45 * lam + .5 * beam) continue;
       g.globalAlpha = Math.min(1, a);
@@ -166,17 +168,19 @@
     });
     g.globalAlpha = 1;
   }
-  function focusItem(i) { var p = items()[i]; if (!p) return; var ty = Math.atan2(-p.x, p.z), tx = Math.asin(Math.max(-1, Math.min(1, p.y))); ty = ty + 2 * Math.PI * Math.round((rot.y - ty) / (2 * Math.PI)); target = { x: Math.max(-1.2, Math.min(1.2, tx)), y: ty }; }
+  function focusItem(i) { var p = items()[i]; if (!p) return; var ty = Math.atan2(-p.x, p.z), tx = Math.asin(Math.max(-1, Math.min(1, p.y))); ty = ty + 2 * Math.PI * Math.round((rot.y - ty) / (2 * Math.PI)); target = { x: Math.max(-1.2, Math.min(1.2, tx)), y: ty }; spin.vx = spin.vy = spin.px = spin.py = 0; }
   function canvasXY(e) { var r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 320 }; }
   function nearest(pt) { var best = -1, bd = 16; proj.forEach(function (q, i) { if (q.z < .1) return; var d = Math.hypot(q.x - pt.x, q.y - pt.y); if (d < bd) { bd = d; best = i; } }); return best; }
   canvas.addEventListener('pointerdown', function (e) {
     if (st.query) return;
     drag = { x: e.clientX, y: e.clientY }; dragMoved = false; target = null;
-    var mv = function (ev) { var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true; drag = { x: ev.clientX, y: ev.clientY }; rot.y += dx * .008; rot.x = Math.max(-1.2, Math.min(1.2, rot.x + dy * .008)); };
+    try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+    spin.vx = spin.vy = 0; spin.px = spin.py = 0; spin.auto = 0;
+    var mv = function (ev) { var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true; drag = { x: ev.clientX, y: ev.clientY }; spin.py += dx * .008; spin.px += dy * .008; };
     var up = function () { drag = null; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); setTimeout(function () { dragMoved = false; }, 0); };
     addEventListener('pointermove', mv); addEventListener('pointerup', up);
   });
-  canvas.addEventListener('wheel', function (e) { if (st.query) return; e.preventDefault(); target = null; rot.y += e.deltaX * .004; rot.x = Math.max(-1.2, Math.min(1.2, rot.x + e.deltaY * .004)); }, { passive: false });
+  canvas.addEventListener('wheel', function (e) { if (st.query) return; e.preventDefault(); target = null; spin.auto = 0; spin.py += e.deltaX * .004; spin.px += e.deltaY * .004; }, { passive: false });
   canvas.addEventListener('mouseenter', function () { over = true; });
   canvas.addEventListener('mousemove', function (e) { var p = canvasXY(e); lightT = p; var n = nearest(p); if (n !== st.hoverI) { st.hoverI = n; caption(); } canvas.style.cursor = st.query ? 'default' : (n >= 0 ? 'pointer' : 'grab'); });
   canvas.addEventListener('mouseleave', function () { over = false; lightT = null; st.hoverI = -1; caption(); });
@@ -323,7 +327,16 @@
       var vel = Math.abs(caret.x.v); caret.sx += (Math.min(6, 1 + vel / 60) - caret.sx) * .35;
       R.caret.style.transform = 'translateX(' + caret.x.x.toFixed(2) + 'px) scaleX(' + caret.sx.toFixed(2) + ')';
       if (target) { rot.x += (target.x - rot.x) * .12; rot.y += (target.y - rot.y) * .12; if (Math.abs(target.x - rot.x) < .001 && Math.abs(target.y - rot.y) < .001) target = null; }
-      else if (!drag && !over && !st.query) rot.y += .0012;
+      else {
+        // pending drag distance is eased in over a few frames; what's left on release keeps rolling and slows down
+        var k = 1 - Math.exp(-dt * 22), ax = spin.px * k, ay = spin.py * k; spin.px -= ax; spin.py -= ay;
+        if (drag) { spin.vx = spin.vx * .7 + (ax / Math.max(dt, .001)) * .3; spin.vy = spin.vy * .7 + (ay / Math.max(dt, .001)) * .3; }
+        else { var fr = Math.exp(-dt * 3.2); spin.vx *= fr; spin.vy *= fr; ax += spin.vx * dt; ay += spin.vy * dt; }
+        var idle = !drag && !over && !st.query && Math.abs(spin.vy) < .25 && Math.abs(spin.vx) < .25;
+        spin.auto += ((idle ? 1 : 0) - spin.auto) * (1 - Math.exp(-dt * (idle ? 1.2 : 6)));
+        rot.y += ay + .072 * dt * spin.auto;
+        rot.x += ax; if (rot.x > 1.2 || rot.x < -1.2) { rot.x = Math.max(-1.2, Math.min(1.2, rot.x)); spin.vx = 0; spin.px = 0; }
+      }
       var tx, ty; if (st.query && search(st.query).all.length) { tx = C; ty = C; } else if (lightT) { tx = lightT.x; ty = lightT.y; } else { tx = C + Math.sin(now * .00045) * 60; ty = C - 10 + Math.cos(now * .00061) * 46; }
       L.x += (tx - L.x) * .14; L.y += (ty - L.y) * .14;
       if (!/^(hold|merge|ok|sent)$/.test(st.phase) || !tick.drawn) { draw(now); tick.drawn = /^(hold|merge|ok|sent)$/.test(st.phase); } else if (st.phase === 'idle') tick.drawn = false;
@@ -507,6 +520,7 @@
   /* ---------- open / close ---------- */
   function show() { if (st.open) return; st.open = true; clearLater(); sb.ready = false; sb.len = 0; sb.t = 0; setTimeout(function () { if (st.open) { sb.ready = true; paintSearch(); } }, 820); st.mode = 'code'; st.phase = 'idle'; st.code = []; R.code.value = ''; R.email.value = ''; st.mstage = 'pill'; st.hsnap = false; st.bad = false; R.mail.classList.remove('fold'); R.send.classList.remove('go'); R.mailf.classList.remove('up', 'filled', 'bad'); R.mail.classList.remove('foc'); R.note.value = ''; R.note.style.height = ''; from = {}; closeAdd(); atts = []; paintChips(); root.classList.remove('leaving'); buildCells(); paint(); root.classList.add('on'); document.documentElement.classList.add('ambi-locked'); later(function () { R.code.focus({ preventScroll: true }); }, 900); }
   function hide(fromUnlock) { if (!st.open) return; clearLater(); if (fromUnlock) { root.classList.add('leaving'); } root.classList.remove('on'); st.open = false; document.documentElement.classList.remove('ambi-locked'); }
+
   window.AmbiLock = { sync: function (id) { if (id === 'ambi' && !unlocked()) show(); else hide(false); } };
   addEventListener('keydown', function (e) { if (st.open && e.key === 'Escape' && document.activeElement !== R.q) { if (st.menu) closeMenu(); } });
 
