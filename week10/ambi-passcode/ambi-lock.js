@@ -305,7 +305,7 @@
     var L = pass().length;
     slots.forEach(function (sl, i) {
       var ch = st.code[i] || '', cur = sl.getAttribute('data-ch') || '';
-      if (ch !== cur) { sl.setAttribute('data-ch', ch); sl.innerHTML = ch ? '<span>' + keyHtml(ch, true) + '</span>' : ''; }
+      if (ch !== cur) { sl.setAttribute('data-ch', ch); sl.innerHTML = ch ? '<span>' + keyHtml(ch, false) + '</span>' : ''; }
       sl.classList.toggle('no', st.phase === 'no');
       sl.style.opacity = (st.mode === 'mail' || st.phase === 'ok' || st.phase === 'sent' || st.phase === 'merge') ? 0 : 1;
     });

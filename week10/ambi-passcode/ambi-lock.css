@@ -326,3 +326,43 @@
 .al-req-mail.bad,.al-req-mail.bad:focus-within,.al-linkin:has(input.bad){border-bottom-color:#e0443e}
 /* search band: no dotted rim — the band alone is quiet enough */
 .al-arc path:not(.band){display:none!important}
+
+/* ================= one material: frosted glass, the same as the search band =================
+   The cells and the request box live in the goo layer; that layer is drawn at 30% so the
+   page shows through, exactly like the band. Brighter cell = hover / focus. Ink becomes white. */
+.al-goo{opacity:.3}
+.al-cell{background:#bebeba!important}
+.al-row.hov .al-cell,.al-row:has(.al-req.on:hover) .al-cell{background:#d4d4d0!important}
+.al-cell.act,.al-row:has(.al-req.on.foc) .al-cell{background:#f0f0ec!important}
+.al-slot{color:#fff}.al-slot.no{color:#ff8a85}
+.al-caret{background:#fff}
+.al-done{color:#fff}
+/* request box content */
+.al-req{color:#fff}
+.al-req input,.al-req textarea,.al-linkin input{color:#fff!important;caret-color:#fff}
+.al-req input::placeholder,.al-req textarea::placeholder,.al-linkin input::placeholder{color:rgba(255,255,255,.5)!important}
+.al-lab,.al-req-mail.up .al-lab{color:rgba(255,255,255,.55)}
+.al-req-mail.bad .al-lab{color:#ff8a85}
+.al-ghost .gh{color:rgba(255,255,255,.35)}
+.al-req-mail,.al-linkin{border-bottom-color:rgba(255,255,255,.35)}
+.al-req-mail:focus-within,.al-linkin:focus-within{border-bottom-color:#fff}
+.al-req-mail.bad,.al-req-mail.bad:focus-within,.al-linkin:has(input.bad){border-bottom-color:#ff8a85}
+.al-ex,.al-fx{color:rgba(255,255,255,.35)}.al-ex svg path,.al-fx svg path{stroke:#2a2a2a!important}
+.al-ex:hover,.al-fx:hover{color:rgba(255,255,255,.6)}.al-ex:active,.al-fx:active{color:rgba(255,255,255,.8)}
+.al-dom{border-color:rgba(255,255,255,.4)!important;color:rgba(255,255,255,.75)!important}
+.al-dom:hover,.al-dom.on{border-color:#fff!important;color:#fff!important}
+.al-dom:active{background:rgba(255,255,255,.12)!important}
+.al-opt{border-color:rgba(255,255,255,.4);color:#fff}
+.al-opt:hover,.al-opt:focus-visible{border-color:#fff;background:rgba(255,255,255,.08)}
+.al-opt:active{background:rgba(255,255,255,.14)}
+.al-from{background:rgba(255,255,255,.08)}
+.al-from .av{background:rgba(255,255,255,.14);color:#fff}.al-from .av::after{border-color:rgba(255,255,255,.6)}
+.al-from .nm{color:#fff}.al-from .nm.muted{color:rgba(255,255,255,.5)}.al-from .sb{color:rgba(255,255,255,.55)}
+/* every circle button: glass, white ink, dotted white ring for hover / selected */
+.al-sw,.al-add,.al-send,.al-lok,.al-menu button,.al-req .al-add,.al-req .al-send,.al-req .al-lok{background:rgba(236,236,232,.2)!important;color:#fff!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.al-sw::before,.al-add::before,.al-send::before,.al-lok::before,.al-menu button::before{border-color:#fff!important}
+.al-sw:hover,.al-menu button:hover,.al-req .al-add:hover,.al-req .al-lok:hover,.al-req .al-send:not(.off):hover{background:rgba(236,236,232,.3)!important}
+.al-sw:active,.al-menu button:active,.al-req .al-add:active,.al-req .al-lok:active,.al-req .al-send:not(.off):active{background:rgba(236,236,232,.4)!important}
+.al-send.off,.al-req .al-send.off{color:rgba(255,255,255,.35)!important;background:rgba(236,236,232,.12)!important}
+.al-menu button.on{color:#fff!important}
+.al-mt{background:rgba(30,30,30,.45)!important;border-color:rgba(255,255,255,.9)!important;color:#fff!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
