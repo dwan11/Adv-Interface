@@ -117,7 +117,7 @@
       <figure><div class="im"><img src="shots/p-hover.png" alt=""></div><figcaption>Hover<span>All four cells brighten a touch</span></figcaption></figure>
       <figure><div class="im"><img src="shots/p-pressed.png" alt=""></div><figcaption>Pressed / focused<span>The pressed cell brightens; the caret jumps to it and the hint explains how to search</span></figcaption></figure>
       <figure><div class="im"><img src="shots/p-focus.png" alt=""></div><figcaption>Focused · letters<span>Selector shows Aa</span></figcaption></figure>
-      <figure><div class="im"><img src="shots/p-filled.png" alt=""></div><figcaption>Typing<span>Caret stretches as it travels to the next cell</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/p-filled.png" alt=""></div><figcaption>Typing<span>Caret stretches as it travels; ⓧ appears to clear everything, and hovering a filled box shows ✕ to remove just that key</span></figcaption></figure>
       <figure><div class="im"><img src="shots/p-error.png" alt=""></div><figcaption>Error<span>Staggered wobble, red text, "Not that one"</span></figcaption></figure>
       <figure><div class="im"><img src="shots/p-success.png" alt=""></div><figcaption>Success<span>Cells merge into "✓ Unlocked"; the signal turns green</span></figcaption></figure>
     </div>
@@ -135,8 +135,8 @@
     <div class="grid wide">
       <figure><div class="im"><img src="shots/q-default.png" alt=""></div><figcaption>Enabled<span>Frosted band wrapped around the sphere</span></figcaption></figure>
       <figure><div class="im"><img src="shots/q-focus.png" alt=""></div><figcaption>Focused<span>Placeholder clears, the caret sits right after the icon</span></figcaption></figure>
-      <figure><div class="im"><img src="shots/q-matches.png" alt=""></div><figcaption>Typing · matches<span>Matches listed beside the sphere; ↑↓ to move, Return inserts</span></figcaption></figure>
-      <figure><div class="im"><img src="shots/q-rowhover.png" alt=""></div><figcaption>Row hover · selected<span>Hover is a faint glass; selected is a dotted pill with ↵</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/q-matches.png" alt=""></div><figcaption>Typing · matches<span>Matches listed beside the sphere. ↑↓ or a click selects; Add or Return puts it in the next box, then the search clears for the next key</span></figcaption></figure>
+      <figure><div class="im"><img src="shots/q-rowhover.png" alt=""></div><figcaption>Row hover · selected<span>A list, not a field: hover brightens the text, selected gets the dot and the Add ↵ button</span></figcaption></figure>
       <figure><div class="im"><img src="shots/q-nomatch.png" alt=""></div><figcaption>No match<span>Counter reads "no match"; ⓧ clears</span></figcaption></figure>
     </div>
 
@@ -206,7 +206,7 @@
           <tr><td><span class="k">Return</span></td><td>Insert the selected key · accept a domain</td></tr>
           <tr><td><span class="k">Tab</span> <span class="k">→</span></td><td>Accept the inline email completion</td></tr>
           <tr><td><span class="k">Esc</span></td><td>Clear search, then leave it · close the add menu</td></tr>
-          <tr><td><span class="k">⌫</span></td><td>Step back one cell</td></tr>
+          <tr><td><span class="k">⌫</span></td><td>Remove the last key, wherever focus is (except inside another field)</td></tr>
         </table>
       </div>
     </div>
