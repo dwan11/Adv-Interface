@@ -136,10 +136,11 @@
       var rim = Math.pow(1 - p.z, 2.2);
       if (d.ph === undefined) d.ph = Math.acos(Math.max(-1, Math.min(1, d.y))) * 16;
       var ring = .7 + .3 * Math.sin(d.ph - t * .5);
-      var a = (.24 + .45 * lam * ring + .5 * rim + .8 * beam) * (d.k > .35 ? 1 : .45);
+      // light lives where the beam / selection is; the rim falls off into the dark instead of drawing an outline
+      var a = (.2 + .45 * lam * ring + .8 * beam) * (d.k > .35 ? 1 : .45) * (.18 + .82 * Math.min(1, p.z / .4));
       if (d.k > .5 + .45 * lam + .5 * beam) continue;
       g.globalAlpha = Math.min(1, a);
-      var s = .75 + .6 * beam + .25 * rim;
+      var s = .75 + .6 * beam;
       g.fillRect(p.x - s / 2, p.y - s / 2, s, s);
     }
     var its = items(), sr = lq() ? search(lq()) : null, cur = sr && sr.all[st.idx];
@@ -150,7 +151,7 @@
     for (var j = 0; j < its.length; j++) {
       var q = project(its[j], cx, sx, cy, sy); proj.push(q);
       var qd = Math.hypot(q.x - C, q.y - C); q.edge = Math.max(0, Math.min(1, (RS - 12 - qd) / 12));
-      if (q.z < .05 || q.edge <= 0) { if (q.z > .05 && !(sr && !(ex[j] || rl[j]))) { g.globalAlpha = .3 * q.z / .32 + .15; g.beginPath(); g.arc(q.x, q.y, 1.2, 0, 6.283); g.fill(); } continue; }
+      if (q.z < .05 || q.edge <= 0) { if (q.z > .05 && !(sr && !(ex[j] || rl[j]))) { g.globalAlpha = .12 * Math.min(1, q.z / .4); g.beginPath(); g.arc(q.x, q.y, .9, 0, 6.283); g.fill(); } continue; }
       var dl2 = Math.hypot(q.x - L.x, q.y - L.y), b = Math.exp(-dl2 * dl2 / (2 * 40 * 40));
       var isCur = j === cur, isHov = j === st.hoverI, isMatch = ex[j] || rl[j];
       if (sr && !isMatch) { g.globalAlpha = .18; g.fillRect(q.x - .9, q.y - .9, 1.8, 1.8); continue; }
